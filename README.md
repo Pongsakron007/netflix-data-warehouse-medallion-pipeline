@@ -73,7 +73,7 @@ This project implements a **production-oriented data warehouse** for processing 
   ┌────────────┐              ┌────────────┐              ┌────────────────┐              ┌────────────┐
   │ netflix.csv│              │  netflix   │              │   dim_titles   │              │ Dashboards │
   │            │  ─────────►  │   _bronze  │  ─────────►  │ + 4 sub-dims   │  ─────────►  │    KPIs    │
-  │ (17K rows) │              │            │              │ + 4 bridges    │              │  Reports   │
+  │ (8,809 rows) │              │            │              │ + 4 bridges    │              │  Reports   │
   └────────────┘              └────────────┘              │ + bad_records  │              └────────────┘
                                      ▲                     └────────────────┘
                                      │
@@ -890,7 +890,7 @@ spark.sql("""
 | Metric | Value | Notes |
 |--------|-------|-------|
 | **Bronze Ingestion** | 317+ records/sec | Auto Loader with `availableNow` trigger |
-| **Silver Transformation** | 8-stage pipeline | Completes in 45-60 seconds for 17K rows |
+| **Silver Transformation** | 8-stage pipeline | Completes in 45-60 seconds for 8,809 rows |
 | **Gold Aggregation** | Sub-5 seconds | Full refresh overwrite mode |
 | **Total Tables Created** | 14 tables | 1 Bronze + 10 Silver + 2 Gold + 1 Audit |
 | **Star Schema Size** | 9 tables | 1 main + 4 sub-dimensions + 4 bridges |
